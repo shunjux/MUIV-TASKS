@@ -258,6 +258,84 @@ footer {
 
 }
 
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes accent {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+main {
+  animation: appear 1000ms ease-out both;
+}
+
+.linkss a { position: relative; } 
+.linkss a.active::after, .linkss a:hover::after, .linkss a:focus-visible::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; bottom: 2px;
+  height: 3px;
+  background-color: #ffffff;
+  animation: line 300ms ease-out forwards;
+}
+
+.badge__accent {
+  display: inline-block;
+  animation: accent 800ms ease 2;
+}
+
+.wrapper > section {
+  animation-name: appear;
+  animation-duration: 500ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;
+}
+
+.wrapper > section:nth-child(1) { animation-delay: 150ms; }
+.wrapper > section:nth-child(2) { animation-delay: 300ms; }
+.wrapper > section:nth-child(3) { animation-delay: 450ms; }
+.wrapper > section:nth-child(4) { animation-delay: 600ms; }
+.wrapper > section:nth-child(5) { animation-delay: 750ms; }
+.wrapper > section:nth-child(6) { animation-delay: 900ms; }
+
+.a_d {
+    animation-name: appear;
+    animation-duration: 500ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+    animation-delay: 1000ms;
+}
+
+.wrapper-photos > section {
+  animation-name: appear;
+  animation-duration: 500ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;
+}
+
+.wrapper-photos > section:nth-child(1) { animation-delay: 1050ms; }
+.wrapper-photos > section:nth-child(2) { animation-delay: 1200ms; }
+.wrapper-photos > section:nth-child(3) { animation-delay: 1350ms; }
+.wrapper-photos > section:nth-child(4) { animation-delay: 1500ms; }
+
+.important-block {
+    animation-name: appear;
+    animation-duration: 500ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+    animation-delay: 1700ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   nav a,
   h2,
@@ -276,4 +354,15 @@ footer {
   footer:hover {
     transform: none;
   }
+
+  .main, 
+  .badge__accent, 
+  .linkss, 
+  .wrapper > section, 
+  .a_d,
+  .wrapper-photos > section,
+  .important-block {
+    animation: none;
+  }
+
 }

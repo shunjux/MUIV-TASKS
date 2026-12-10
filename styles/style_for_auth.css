@@ -175,6 +175,27 @@ footer {
     }
 }
 
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+main {
+  animation: appear 1000ms ease-out both;
+}
+
+.container > section {
+  animation-name: appear;
+  animation-duration: 500ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: backwards;
+}
+
+.container > section:nth-child(2) { animation-delay: 150ms; }
+.container > section:nth-child(3) { animation-delay: 300ms; }
+
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
@@ -182,5 +203,8 @@ footer {
   
   .button:hover {
     transform: none;
+  }
+  .main, .container > section {
+    animation: none;
   }
 }
